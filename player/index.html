@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced AMIPaC HLS Player & Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>AMIPaC Streaming Dashboard</h1>
+    <div class="header-badge">HLS.js Analytics Edition</div>
+  </header>
+
+  <main class="app">
+    <section class="workspace" aria-label="HLS player">
+      <div class="video-shell">
+        <video id="video" controls playsinline></video>
+      </div>
+
+      <form id="source-form" class="source-bar">
+        <div class="input-group">
+          <label for="source-select">Predefined Playlist</label>
+          <select id="source-select" name="source">
+            <option value="streams/sample/master.m3u8">Local ABR sample (Master)</option>
+            <option value="streams/sample/180p/playlist.m3u8">Local 180p rendition</option>
+            <option value="streams/sample/360p/playlist.m3u8">Local 360p rendition</option>
+            <option value="streams/sample/720p/playlist.m3u8">Local 720p rendition</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="custom-url">Custom Stream URL</label>
+          <input id="custom-url" name="customUrl" type="url" placeholder="https://example.com/stream.m3u8">
+        </div>
+        
+        <button type="submit" class="btn-main">Load Stream</button>
+      </form>
+
+      <section class="panel persistent-library">
+        <h2>Your Custom Playlists Library (Saved locally)</h2>
+        <div id="saved-playlists" class="saved-playlists-grid">
+          <span class="muted-text">No custom streams saved yet. Load a valid stream to remember it.</span>
+        </div>
+      </section>
+    </section>
+
+    <aside class="side-panel" aria-label="Stream diagnostics">
+      <section class="panel">
+        <h2>System Status</h2>
+        <div id="status-container" class="status-box">
+          <p id="status">Idle</p>
+        </div>
+      </section>
+
+      <section class="panel security-panel">
+        <h2>Security &amp; DRM Mockup</h2>
+        <div class="security-controls">
+          <div class="toggle-control">
+            <label for="premium-auth">Premium Token Verification</label>
+            <input type="checkbox" id="premium-auth">
+          </div>
+          <div class="toggle-control">
+            <label for="geoip-simulate">Restrict to Local Region (GeoIP)</label>
+            <select id="geoip-simulate">
+              <option value="ALLOWED">Allowed Region (PL/EU)</option>
+              <option value="RESTRICTED">Restricted Region (US/Asia)</option>
+            </select>
+          </div>
+          <div class="security-warning">
+            <strong>Security Note:</strong> This is a client-side mock. Client-only checks are easily bypassed. True token verification and GeoIP fencing must always be strictly enforced on the server-side architecture.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Adaptive Bitrate Management (ABR)</h2>
+        <div id="quality-controls" class="quality-controls"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Telemetry &amp; Statistics</h2>
+        <dl class="metrics">
+          <div>
+            <dt>Active Bitrate</dt>
+            <dd id="metric-bitrate">-</dd>
+          </div>
+          <div>
+            <dt>Current Resolution</dt>
+            <dd id="metric-resolution">-</dd>
+          </div>
+          <div>
+            <dt>Video Codec</dt>
+            <dd id="metric-video-codec">-</dd>
+          </div>
+          <div>
+            <dt>Audio Codec</dt>
+            <dd id="metric-audio-codec">-</dd>
+          </div>
+          <div class="highlight-metric">
+            <dt>Live Buffer Depth</dt>
+            <dd id="metric-buffer">0.00 s</dd>
+          </div>
+          <div>
+            <dt>Dropped Frames</dt>
+            <dd id="metric-dropped-frames">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel request-panel">
+        <h2>Network Manifest &amp; Segment Logs</h2>
+        <ol id="request-log" class="request-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
